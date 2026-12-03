@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075985">
+<title>Top Edit 4.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Changa:wght@400;600;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--primary:#0284c7;--primary2:#075985;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--danger:#dc2626;--navh:68px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}body{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom));user-select:none}button,input,select{font:inherit}button{border:0;cursor:pointer}button:active{transform:scale(.97)}.app{max-width:760px;margin:auto;min-height:100dvh;background:var(--bg);position:relative}.topbar{height:58px;background:linear-gradient(120deg,var(--primary2),var(--primary));color:white;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0f172a18}.brand{font-weight:900;font-size:17px;display:flex;gap:9px;align-items:center}.brand i{background:#ffffff24;padding:9px;border-radius:12px}.top-actions{display:flex;gap:8px}.iconbtn{width:37px;height:37px;border-radius:12px;background:#ffffff20;color:white}.page{display:none;padding:15px 13px 24px;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(140deg,#075985,#0284c7);color:white;border-radius:22px;padding:20px 17px;margin-bottom:16px;box-shadow:0 8px 22px #0369a133}.hero small{color:#bae6fd}.hero h1{font-size:21px;margin:6px 0 15px;font-weight:900}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.action-card,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 12px #0f172a08}.action-card{text-align:center;color:var(--text);min-height:115px}.action-card .ico{width:43px;height:43px;border-radius:14px;background:#e0f2fe;color:#0369a1;display:grid;place-items:center;margin:0 auto 9px;font-size:19px}.action-card b{font-size:13px;display:block}.action-card small{font-size:10px;color:var(--muted)}.section-title{font-size:14px;font-weight:900;margin:17px 3px 10px;display:flex;align-items:center;justify-content:space-between}.muted{color:var(--muted)}.small{font-size:11px}.list{display:grid;gap:9px}.project{display:flex;align-items:center;justify-content:space-between;gap:8px}.project-info{min-width:0;flex:1}.project-info b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-info small{color:var(--muted);font-size:10px}.btn{border-radius:12px;padding:9px 12px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}.primary{background:var(--primary);color:white}.soft{background:#e0f2fe;color:#0369a1}.danger{background:#fee2e2;color:#b91c1c}.neutral{background:#f1f5f9;color:#334155}.success{background:#dcfce7;color:#166534}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--navh) + env(safe-area-inset-bottom));padding:7px 8px env(safe-area-inset-bottom);background:#fffffff2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30;max-width:760px;margin:auto}.navbtn{background:transparent;color:#94a3b8;min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700}.navbtn i{font-size:18px}.navbtn.active{color:var(--primary)}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.template{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 9px;text-align:center}.template i{font-size:22px;color:var(--primary);margin-bottom:8px}.template b{font-size:12px;display:block}.template small{font-size:10px;color:var(--muted)}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:7px;background:white;padding:10px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}.title-input{width:100%;min-width:0;border:0;border-bottom:1px dashed #7dd3fc;text-align:center;font-weight:900;color:#075985;outline:none;font-size:13px;padding:3px;background:transparent}.editor-actions{display:flex;gap:5px}.editor-actions .btn{padding:8px 9px}.paper{background:white;border:1px solid var(--line);border-radius:16px;padding:9px;box-shadow:0 4px 16px #0f172a08;overflow:hidden}.table-scroll{overflow:auto;max-width:100%;min-height:230px;touch-action:pan-x pan-y}.edit-table{border-collapse:collapse;width:100%;min-width:500px;table-layout:auto;font-size:13px;direction:rtl}.edit-table th,.edit-table td{border:1px solid #cbd5e1;padding:10px 8px;min-width:75px;max-width:260px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;user-select:text}.edit-table th{background:#0369a1;color:white;font-weight:900}.edit-table td{background:white;color:#1e293b}.edit-table td:focus,.edit-table th:focus{box-shadow:inset 0 0 0 2px #0ea5e9;background:#f0f9ff}.edit-table .selected{outline:2px solid #0284c7;outline-offset:-2px;background:#e0f2fe}.toolbar-wrap{position:sticky;bottom:calc(var(--navh) + 7px);z-index:15;margin-top:10px}.toolbar{background:#0f172a;color:white;border-radius:17px;padding:9px;display:flex;gap:7px;overflow-x:auto;box-shadow:0 8px 25px #0f172a35;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.tool{flex:0 0 56px;background:#1e293b;color:#e2e8f0;border-radius:11px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;font-weight:700}.tool i{font-size:16px;color:#7dd3fc}.tool.red i{color:#fca5a5}.tool.green i{color:#86efac}.tool.active{background:#075985}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:9px;box-shadow:0 6px 20px #0f172a12}.panel.open{display:block}.panel-title{font-size:12px;font-weight:900;margin-bottom:10px}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:32px;height:32px;border-radius:50%;border:2px solid #cbd5e1}.panel select,.panel input{border:1px solid var(--line);border-radius:10px;padding:8px;background:#f8fafc;font-size:12px}.panel-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.modal-bg{display:none;position:fixed;inset:0;background:#0f172a99;z-index:60;align-items:center;justify-content:center;padding:16px}.modal-bg.open{display:flex}.modal{width:100%;max-width:360px;background:white;border-radius:22px;padding:18px;box-shadow:0 20px 50px #0003}.modal h3{margin:0 0 12px;font-size:15px}.field{width:100%;border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:11px;font-size:13px;outline:none;margin:5px 0}.field:focus{border-color:var(--primary)}.modal-actions{display:flex;gap:8px;margin-top:12px}.modal-actions>*{flex:1}.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#0f172a;color:white;padding:10px 16px;border-radius:12px;font-size:11px;z-index:100;box-shadow:0 6px 20px #0003;display:none;white-space:nowrap}.toast.show{display:block;animation:fade .2s}.auth{min-height:calc(100dvh - 58px);display:flex;align-items:center;justify-content:center;padding:18px}.authbox{width:100%;max-width:390px;background:white;border:1px solid var(--line);border-radius:25px;padding:23px;box-shadow:0 12px 35px #0f172a12;text-align:center}.authlogo{width:58px;height:58px;background:var(--primary);color:white;border-radius:18px;display:grid;place-items:center;font-size:25px;margin:0 auto 12px}.authbox h2{font-size:18px;margin:5px}.authbox p{font-size:11px;color:var(--muted)}.authbox label{display:block;text-align:right;font-size:11px;font-weight:700;margin-top:9px}.authbox .btn{width:100%;margin-top:12px;padding:12px}.linkbtn{background:none;color:var(--primary);font-weight:800;font-size:11px;margin-top:12px}.empty{text-align:center;color:#94a3b8;padding:30px 10px;font-size:12px}.hidden{display:none!important}.subtle{font-size:10px;color:var(--muted);line-height:1.7}.danger-zone{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}@media(min-width:600px){.page{padding:20px}.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:25px}.edit-table{min-width:100%}}
+
+/* Top Edit 4.1: mobile workspace and single-form authentication fixes */
+[hidden],.hidden{display:none!important}
+#authPage .auth{min-height:calc(100dvh - 58px);align-items:flex-start;padding:clamp(16px,5vh,42px) 10px 28px}
+#authPage .authbox{max-width:440px;padding:clamp(18px,5vw,26px);margin:auto}
+#authPage form[hidden]{display:none!important}
+#editorPage{padding:8px 7px calc(22px + env(safe-area-inset-bottom));min-height:calc(100dvh - 58px)}
+#editorPage .editor-head{position:sticky;top:58px;z-index:9;margin:0 -1px 9px;padding:8px;box-shadow:0 3px 12px #0f172a0c}
+#editorPage .paper{padding:6px;border-radius:14px;min-height:60vh;overflow:visible}
+#editorPage .table-scroll{width:100%;min-height:58vh;max-height:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#editorPage .edit-table{min-width:560px;width:max-content;max-width:none;font-size:14px}
+#editorPage .edit-table th,#editorPage .edit-table td{min-width:105px;min-height:58px;height:58px;padding:12px 9px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:middle}
+#editorPage .toolbar-wrap{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 5px);margin:12px -1px 0;z-index:20}
+#editorPage .toolbar{padding:10px;gap:8px;border-radius:18px;scroll-snap-type:x proximity}
+#editorPage .tool{flex-basis:66px;min-height:72px;justify-content:center;scroll-snap-align:start;font-size:10px}
+#editorPage .tool i{font-size:19px}
+#editorPage .panel{position:relative;z-index:21}
+#editorPage .danger-zone{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px}
+#editorPage .danger-zone .btn{flex:1;min-width:145px;min-height:42px}
+@media(max-width:420px){
+ .topbar{height:54px;padding:0 12px}.app{width:100%;max-width:none}
+ .page:not(#editorPage):not(#authPage){padding:12px 10px 22px}
+ .hero{padding:18px 13px;border-radius:0 0 22px 22px;margin:-12px -10px 14px}
+ .hero h1{font-size:20px}
+ .action-card{min-height:118px;padding:13px 8px}
+ #editorPage{padding:7px 5px calc(18px + env(safe-area-inset-bottom))}
+ #editorPage .editor-head{top:54px;gap:5px;padding:7px}
+ #editorPage .editor-actions .btn{padding:8px 10px}
+ #editorPage .paper{min-height:62vh}
+ #editorPage .table-scroll{min-height:60vh}
+ #editorPage .edit-table{min-width:560px}
+}
+@media(min-width:600px){#editorPage .edit-table{min-width:100%;width:100%}#editorPage .table-scroll{min-height:420px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar" id="topbar">
+  <div class="brand"><i class="fa-solid fa-table-cells-large"></i><span>توب إديت</span></div>
+  <div class="top-actions"><button class="iconbtn" onclick="showPage('projects')" title="المشاريع"><i class="fa-regular fa-folder-open"></i></button><button class="iconbtn" onclick="openSettings()" title="الحساب"><i class="fa-regular fa-user"></i></button></div>
+</header>
+
+<section id="authPage" class="page active">
+ <div class="auth"><div class="authbox">
+  <div class="authlogo"><i class="fa-solid fa-table-cells-large"></i></div>
+  <h2 id="authHeading">مرحباً بك في توب إديت</h2><p id="authDesc">سجّل الدخول للبدء بتصميم جداولك</p>
+  <form id="loginForm">
+   <label>البريد الإلكتروني أو اسم المستخدم</label><input class="field" id="loginUser" required placeholder="أدخل اسم المستخدم">
+   <label>كلمة المرور</label><input class="field" id="loginPass" type="password" required placeholder="كلمة المرور">
+   <button class="btn primary" type="submit">تسجيل الدخول <i class="fa-solid fa-arrow-left"></i></button>
+  </form>
+  <form id="registerForm" class="hidden">
+   <label>الاسم الكامل</label><input class="field" id="regName" required placeholder="الاسم الكامل">
+   <label>البريد الإلكتروني أو الهاتف</label><input class="field" id="regUser" required placeholder="بيانات الدخول">
+   <label>كلمة المرور</label><input class="field" id="regPass" type="password" minlength="4" required placeholder="4 أحرف على الأقل">
+   <button class="btn primary" type="submit">إنشاء الحساب</button>
+  </form>
+  <button class="linkbtn" id="authSwitch" onclick="toggleAuth()">ليس لديك حساب؟ إنشاء حساب جديد</button>
+  <p class="subtle">ملاحظة: الحسابات والمشاريع في هذه النسخة محفوظة محلياً على هذا الجهاز والمتصفح.</p>
+ </div></div>
+</section>
+
+<section id="homePage" class="page">
+ <div class="hero"><small>TABLE DESIGN STUDIO</small><h1>أنشئ جدولك باحترافية</h1><div class="grid2">
+  <button class="action-card" onclick="newBlank()"><span class="ico"><i class="fa-solid fa-plus"></i></span><b>جدول جديد</b><small>ابدأ من صفحة فارغة</small></button>
+  <button class="action-card" onclick="showPage('templates')"><span class="ico"><i class="fa-solid fa-shapes"></i></span><b>القوالب الجاهزة</b><small>قوالب متنوعة وسريعة</small></button>
+ </div></div>
+ <div class="section-title">المشاريع الأخيرة <button class="btn soft" onclick="showPage('projects')">عرض الكل</button></div>
+ <div id="recentProjects" class="list"></div>
+</section>
+
+<section id="templatesPage" class="page">
+ <div class="section-title">اختر قالباً جاهزاً</div><div class="template-grid" id="templateGrid"></div>
+</section>
+
+<section id="projectsPage" class="page">
+ <div class="section-title">مشاريعي المحفوظة <button class="btn primary" onclick="newBlank()"><i class="fa-solid fa-plus"></i> جديد</button></div>
+ <div id="projectsList" class="list"></div>
+</section>
+
+<section id="editorPage" class="page">
+ <div class="editor-head">
+  <button class="btn neutral" onclick="leaveEditor()"><i class="fa-solid fa-arrow-right"></i></button>
+  <input id="docTitle" class="title-input" value="جدول جديد" aria-label="اسم الجدول">
+  <div class="editor-actions"><button class="btn soft" onclick="saveProject()"><i class="fa-solid fa-floppy-disk"></i></button><button class="btn primary" onclick="openExport()"><i class="fa-solid fa-share-nodes"></i></button></div>
+ </div>
+ <div class="paper" id="paper">
+  <div class="table-scroll"><table class="edit-table" id="mainTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+ </div>
+ <div class="subtle" style="margin:8px 4px">اضغط على أي خلية لتحديدها، واضغط مرتين أو ابدأ الكتابة لتعديل محتواها.</div>
+ <div class="toolbar-wrap"><div class="toolbar">
+  <button class="tool" onclick="addRow()"><i class="fa-solid fa-table-rows"></i>إضافة صف</button>
+  <button class="tool" onclick="deleteRow()"><i class="fa-solid fa-minus"></i>حذف صف</button>
+  <button class="tool" onclick="addColumn()"><i class="fa-solid fa-table-columns"></i>إضافة عمود</button>
+  <button class="tool red" onclick="deleteColumn()"><i class="fa-solid fa-trash-can"></i>حذف عمود</button>
+  <button class="tool" onclick="fontSize(1)"><i class="fa-solid fa-magnifying-glass-plus"></i>تكبير</button>
+  <button class="tool" onclick="fontSize(-1)"><i class="fa-solid fa-magnifying-glass-minus"></i>تصغير</button>
+  <button class="tool" onclick="togglePanel('colorPanel')"><i class="fa-solid fa-fill-drip"></i>لون الخلية</button>
+  <button class="tool" onclick="togglePanel('fontPanel')"><i class="fa-solid fa-font"></i>الخط</button>
+  <button class="tool" onclick="alignCell()"><i class="fa-solid fa-align-center"></i>محاذاة</button>
+  <button class="tool" onclick="borderCell()"><i class="fa-solid fa-border-all"></i>الحدود</button>
+  <button class="tool" onclick="mergeCell()"><i class="fa-solid fa-object-group"></i>دمج خليتين</button>
+  <button class="tool" onclick="copyCell()"><i class="fa-regular fa-copy"></i>نسخ</button>
+  <button class="tool" onclick="pasteCell()"><i class="fa-solid fa-paste"></i>لصق</button>
+  <button class="tool" onclick="undo()"><i class="fa-solid fa-rotate-left"></i>تراجع</button>
+  <button class="tool" onclick="redo()"><i class="fa-solid fa-rotate-right"></i>إعادة</button>
+  <button class="tool" onclick="moveRow(-1)"><i class="fa-solid fa-arrow-up"></i>نقل لأعلى</button>
+  <button class="tool" onclick="moveRow(1)"><i class="fa-solid fa-arrow-down"></i>نقل لأسفل</button>
+  <button class="tool" onclick="togglePanel('themePanel')"><i class="fa-solid fa-palette"></i>نسق الجدول</button>
+ </div></div>
+ <div id="colorPanel" class="panel"><div class="panel-title">لون خلفية الخلية المحددة</div><div class="swatches">
+  <button class="swatch" style="background:#fff" onclick="cellColor('#ffffff')"></button><button class="swatch" style="background:#fef3c7" onclick="cellColor('#fef3c7')"></button><button class="swatch" style="background:#d1fae5" onclick="cellColor('#d1fae5')"></button><button class="swatch" style="background:#e0f2fe" onclick="cellColor('#e0f2fe')"></button><button class="swatch" style="background:#f3e8ff" onclick="cellColor('#f3e8ff')"></button><button class="swatch" style="background:#ffe4e6" onclick="cellColor('#ffe4e6')"></button><button class="swatch" style="background:#1e293b" onclick="cellColor('#1e293b')"></button><button class="swatch" style="background:#0369a1" onclick="cellColor('#0369a1')"></button>
+  <input type="color" value="#ffffff" onchange="cellColor(this.value)" aria-label="لون مخصص">
+ </div><button class="btn neutral" style="margin-top:10px" onclick="closePanels()">إغلاق</button></div>
+ <div id="fontPanel" class="panel"><div class="panel-title">نوع الخط وحجمه</div><div class="panel-row">
+  <select id="fontSelect" onchange="applyFont(this.value)"><option value="Cairo">Cairo - القاهرة</option><option value="Tajawal">Tajawal - تجوال</option><option value="Amiri">Amiri - الأميري</option><option value="Changa">Changa</option><option value="Reem Kufi">Reem Kufi</option><option value="Arial">Arial</option></select>
+  <button class="btn soft" onclick="fontSize(1)">تكبير +</button><button class="btn soft" onclick="fontSize(-1)">تصغير −</button>
+ </div><button class="btn neutral" style="margin-top:10px" onclick="closePanels()">إغلاق</button></div>
+ <div id="themePanel" class="panel"><div class="panel-title">نسق رؤوس الأعمدة</div><div class="panel-row">
+  <button class="btn" style="background:#0369a1;color:white" onclick="setTheme('#0369a1')">أزرق</button><button class="btn" style="background:#065f46;color:white" onclick="setTheme('#065f46')">زمردي</button><button class="btn" style="background:#92400e;color:white" onclick="setTheme('#92400e')">ذهبي</button><button class="btn" style="background:#9f1239;color:white" onclick="setTheme('#9f1239')">قرمزي</button><button class="btn" style="background:#0f172a;color:white" onclick="setTheme('#0f172a')">داكن</button>
+ </div><button class="btn neutral" style="margin-top:10px" onclick="closePanels()">إغلاق</button></div>
+ <div class="danger-zone"><button class="btn danger" onclick="clearTable()"><i class="fa-solid fa-eraser"></i> مسح محتويات الجدول</button><button class="btn neutral" onclick="saveProject()"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button></div>
+</section>
+
+<section id="settingsPage" class="page">
+ <div class="section-title">الحساب والإعدادات</div><div class="card">
+  <b id="profileName">المستخدم</b><p class="subtle" id="profileLogin"></p>
+  <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
+ </div>
+ <div class="card" style="margin-top:10px"><b>حول التطبيق</b><p class="subtle">Top Edit 4.1 — محرر جداول عربي يعمل محلياً على جهازك.</p><p class="subtle">احفظ نسخة من مشاريعك وملفات التصدير بشكل دوري. مسح بيانات المتصفح قد يؤدي إلى حذف المشاريع المحلية.</p></div>
+</section>
+
+<nav class="bottom-nav" id="bottomNav">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><i class="fa-solid fa-house"></i>الرئيسية</button>
+ <button class="navbtn" data-page="templates" onclick="showPage('templates')"><i class="fa-solid fa-shapes"></i>القوالب</button>
+ <button class="navbtn" data-page="projects" onclick="showPage('projects')"><i class="fa-regular fa-folder"></i>المشاريع</button>
+ <button class="navbtn" data-page="settings" onclick="openSettings()"><i class="fa-regular fa-user"></i>حسابي</button>
+</nav>
+</div>
+
+<div class="modal-bg" id="exportModal"><div class="modal"><h3>تصدير الجدول</h3>
+ <button class="btn soft" style="width:100%;margin:5px 0" onclick="exportPDF()"><i class="fa-solid fa-file-pdf"></i> تصدير PDF</button>
+ <button class="btn success" style="width:100%;margin:5px 0" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+ <button class="btn neutral" style="width:100%;margin:5px 0" onclick="exportPNG()"><i class="fa-solid fa-image"></i> حفظ صورة PNG</button>
+ <div class="modal-actions"><button class="btn neutral" onclick="closeExport()">إغلاق</button></div>
+</div></div>
+<div class="modal-bg" id="confirmModal"><div class="modal"><h3 id="confirmTitle">تأكيد</h3><p class="subtle" id="confirmText">هل تريد المتابعة؟</p><div class="modal-actions"><button class="btn neutral" onclick="closeConfirm()">إلغاء</button><button class="btn danger" id="confirmYes">تأكيد</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const templates=[
+ {id:'sales',name:'المبيعات اليومية',icon:'fa-chart-line',heads:['ت','اسم المنتج','الكمية','سعر الوحدة','الإجمالي'],rows:7},
+ {id:'expenses',name:'المصاريف الشهرية',icon:'fa-wallet',heads:['ت','البيان','المبلغ','التاريخ'],rows:7},
+ {id:'students',name:'درجات الطلاب',icon:'fa-graduation-cap',heads:['ت','اسم الطالب','المادة','الدرجة','التقدير'],rows:8},
+ {id:'attendance',name:'سجل الحضور',icon:'fa-user-check',heads:['ت','الاسم','وقت الحضور','الحالة'],rows:8},
+ {id:'debts',name:'سجل الديون',icon:'fa-scale-balanced',heads:['ت','اسم المدين','المبلغ','الاستحقاق','الحالة'],rows:7},
+ {id:'vehicles',name:'سجل المركبات',icon:'fa-car',heads:['ت','اسم صاحب المركبة','رقم اللوحة','نوع المركبة','ملاحظات'],rows:8},
+ {id:'employees',name:'بيانات الموظفين',icon:'fa-users',heads:['ت','الاسم','الهاتف','الوظيفة','العنوان'],rows:8},
+ {id:'inventory',name:'المخزون',icon:'fa-boxes-stacked',heads:['ت','الصنف','الكمية','السعر','الملاحظات'],rows:8},
+ {id:'customers',name:'الزبائن',icon:'fa-address-book',heads:['ت','الاسم','رقم الهاتف','العنوان'],rows:8}
+];
+let currentUser=null,currentProjectId=null,selected=null,clipboard=null,undoStack=[],redoStack=[],headerColor='#0369a1',confirmAction=null;
+function getUsers(){return JSON.parse(localStorage.getItem('te_users')||'{}')}
+function getProjects(){return JSON.parse(localStorage.getItem('te_projects')||'[]')}
+function saveProjects(a){localStorage.setItem('te_projects',JSON.stringify(a))}
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
+function setAuthMode(mode){
+ const registering=mode==='register';
+ const login=$('loginForm'),register=$('registerForm');
+ login.classList.toggle('hidden',registering);login.hidden=registering;login.setAttribute('aria-hidden',String(registering));
+ register.classList.toggle('hidden',!registering);register.hidden=!registering;register.setAttribute('aria-hidden',String(!registering));
+ // Prevent hidden required fields from participating in validation.
+ [...login.querySelectorAll('input')].forEach(x=>x.disabled=registering);
+ [...register.querySelectorAll('input')].forEach(x=>x.disabled=!registering);
+ $('authHeading').textContent=registering?'إنشاء حساب جديد':'مرحباً بك في توب إديت';
+ $('authDesc').textContent=registering?'أدخل بياناتك لإنشاء حساب جديد':'سجّل الدخول للبدء بتصميم جداولك';
+ $('authSwitch').textContent=registering?'لديك حساب؟ تسجيل الدخول':'ليس لديك حساب؟ إنشاء حساب جديد';
+}
+function toggleAuth(){setAuthMode($('registerForm').hidden?'register':'login')}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('loginUser').value.trim().toLowerCase(),p=$('loginPass').value;const users=getUsers();if(!users[u]){toast('الحساب غير موجود. أنشئ حساباً جديداً أولاً');return}if(users[u].pass!==p){toast('كلمة المرور غير صحيحة');return}currentUser={key:u,...users[u]};startApp()});
+$('registerForm').addEventListener('submit',e=>{e.preventDefault();const name=$('regName').value.trim(),u=$('regUser').value.trim().toLowerCase(),p=$('regPass').value;if(!name||!u||p.length<4)return toast('أكمل البيانات وتأكد من كلمة المرور');const users=getUsers();if(users[u])return toast('هذا الحساب مسجل مسبقاً');users[u]={name,pass:p};localStorage.setItem('te_users',JSON.stringify(users));currentUser={key:u,...users[u]};startApp();toast('تم إنشاء الحساب بنجاح')});
+function startApp(){localStorage.setItem('te_session',currentUser.key);$('authPage').classList.remove('active');$('topbar').classList.remove('hidden');$('bottomNav').classList.remove('hidden');$('profileName').textContent=currentUser.name;$('profileLogin').textContent=currentUser.key;showPage('home');renderProjects()}
+function logout(){localStorage.removeItem('te_session');currentUser=null;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('authPage').classList.add('active');$('topbar').classList.add('hidden');$('bottomNav').classList.add('hidden');toggleAuthReset()}
+function toggleAuthReset(){setAuthMode('login');$('loginForm').reset();$('registerForm').reset()}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(''+name+'Page').classList.add('active');window.scrollTo({top:0,behavior:'instant'});$('bottomNav').classList.toggle('hidden',name==='editor'||name==='auth');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='projects')renderProjects();if(name==='home')renderRecent();if(name==='templates')renderTemplates()}
+function openSettings(){if(!currentUser)return;showPage('settings')}
+function renderTemplates(){$('templateGrid').innerHTML=templates.map(t=>`<button class="template" onclick="useTemplate('${t.id}')"><i class="fa-solid ${t.icon}"></i><b>${t.name}</b><small>${t.rows} صفوف · ${t.heads.length} أعمدة</small></button>`).join('')}
+function renderProjects(){const list=getProjects().filter(p=>p.owner===currentUser?.key);$('projectsList').innerHTML=list.length?list.map(p=>`<div class="card project"><div class="project-info"><b>${escapeHTML(p.title)}</b><small>${escapeHTML(p.date||'مشروع محفوظ')}</small></div><button class="btn soft" onclick="openProject('${p.id}')">فتح</button><button class="btn danger" onclick="askDelete('${p.id}')"><i class="fa-solid fa-trash"></i></button></div>`).join(''):'<div class="empty"><i class="fa-regular fa-folder-open" style="font-size:30px"></i><p>لا توجد مشاريع محفوظة بعد</p><button class="btn primary" onclick="newBlank()">أنشئ أول جدول</button></div>'}
+function renderRecent(){const list=getProjects().filter(p=>p.owner===currentUser?.key).slice(0,3);$('recentProjects').innerHTML=list.length?list.map(p=>`<div class="card project"><div class="project-info"><b>${escapeHTML(p.title)}</b><small>${escapeHTML(p.date||'')}</small></div><button class="btn soft" onclick="openProject('${p.id}')">فتح</button></div>`).join(''):'<div class="empty">ستظهر مشاريعك المحفوظة هنا</div>'}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function newBlank(){currentProjectId='p'+Date.now();buildTable(5,4,['ت','البيان','التفاصيل','القيمة'],'جدول جديد');showPage('editor');snapshot()}
+function useTemplate(id){const t=templates.find(x=>x.id===id);currentProjectId='p'+Date.now();buildTable(t.rows,t.heads.length,t.heads,t.name);showPage('editor');snapshot();toast('تم فتح القالب')}
+function buildTable(rows,cols,heads,title){$('docTitle').value=title;const hr=document.createElement('tr');for(let c=0;c<cols;c++){const th=document.createElement('th');th.contentEditable='true';th.textContent=heads[c]||`عمود ${c+1}`;hr.appendChild(th)}$('tableHead').replaceChildren(hr);$('tableBody').innerHTML='';for(let r=0;r<rows;r++){const tr=document.createElement('tr');for(let c=0;c<cols;c++){const td=document.createElement('td');td.contentEditable='true';td.textContent=c===0?String(r+1):'';tr.appendChild(td)}$('tableBody').appendChild(tr)}$('mainTable').querySelectorAll('th').forEach(th=>th.style.backgroundColor=headerColor);selected=null;undoStack=[];redoStack=[];closePanels()}
+function openProject(id){const p=getProjects().find(x=>x.id===id&&x.owner===currentUser.key);if(!p)return;currentProjectId=p.id;$('docTitle').value=p.title;$('tableHead').innerHTML=p.head;$('tableBody').innerHTML=p.body;headerColor=p.headerColor||'#0369a1';$('mainTable').querySelectorAll('th').forEach(th=>{if(!th.style.backgroundColor)th.style.backgroundColor=headerColor});selected=null;showPage('editor');snapshot();toast('تم فتح المشروع')}
+function saveProject(){if(!$('tableHead').children.length)return toast('لا يوجد جدول لحفظه');const p={id:currentProjectId||'p'+Date.now(),owner:currentUser.key,title:$('docTitle').value.trim()||'جدول بدون عنوان',date:new Date().toLocaleDateString('ar-IQ'),head:$('tableHead').innerHTML,body:$('tableBody').innerHTML,headerColor};currentProjectId=p.id;let all=getProjects(),i=all.findIndex(x=>x.id===p.id&&x.owner===p.owner);if(i>=0)all[i]=p;else all.unshift(p);saveProjects(all);renderProjects();renderRecent();toast('تم حفظ المشروع بنجاح')}
+function askDelete(id){confirmAction=()=>{saveProjects(getProjects().filter(p=>!(p.id===id&&p.owner===currentUser.key)));renderProjects();renderRecent();toast('تم حذف المشروع')};$('confirmTitle').textContent='حذف المشروع';$('confirmText').textContent='هل أنت متأكد من حذف هذا المشروع نهائياً؟';$('confirmModal').classList.add('open');$('confirmYes').onclick=()=>{closeConfirm();confirmAction?.();confirmAction=null}}
+function closeConfirm(){$('confirmModal').classList.remove('open')}
+function leaveEditor(){saveProject();showPage('projects')}
+function snapshot(){if(!$('tableHead').children.length)return;undoStack.push($('mainTable').innerHTML);if(undoStack.length>40)undoStack.shift();redoStack=[]}
+function beforeEdit(){snapshot()}
+document.addEventListener('focusin',e=>{if(e.target.matches('#mainTable td,#mainTable th'))selectCell(e.target)});
+document.addEventListener('click',e=>{if(e.target.matches('#mainTable td,#mainTable th'))selectCell(e.target)});
+function selectCell(cell){if(selected)selected.classList.remove('selected');selected=cell;selected.classList.add('selected')}
+function requireCell(){if(!selected){toast('حدد خلية أولاً');return false}return true}
+$('mainTable').addEventListener('input',e=>{if(e.target.matches('td,th')){/* live edit */}});
+$('mainTable').addEventListener('beforeinput',e=>{if(e.target.matches('td,th')&&e.inputType!=='insertCompositionText')snapshot()});
+function addRow(){snapshot();const cols=$('tableHead').querySelectorAll('th').length;if(!cols)return toast('أنشئ جدولاً أولاً');const tr=document.createElement('tr');for(let c=0;c<cols;c++){const td=document.createElement('td');td.contentEditable='true';td.textContent=c===0?String($('tableBody').rows.length+1):'';tr.appendChild(td)}$('tableBody').appendChild(tr);toast('تمت إضافة صف')}
+function deleteRow(){if(!requireCell())return;if(selected.tagName==='TH')return toast('حدد خلية من الصف المراد حذفه');const row=selected.parentElement;snapshot();row.remove();selected=null;renumber();toast('تم حذف الصف')}
+function addColumn(){if(!$('tableHead').children.length)return toast('أنشئ جدولاً أولاً');snapshot();const idx=selected?selected.cellIndex:$('tableHead tr').cells.length-1;const th=document.createElement('th');th.contentEditable='true';th.textContent='عمود جديد';$('tableHead tr').insertBefore(th,$('tableHead tr').cells[idx+1]||null);[...$('tableBody').rows].forEach(r=>{const td=document.createElement('td');td.contentEditable='true';r.insertBefore(td,r.cells[idx+1]||null)});toast('تمت إضافة عمود')}
+function deleteColumn(){if(!requireCell())return;const idx=selected.cellIndex;if($('tableHead tr').cells.length<=1)return toast('يجب أن يبقى عمود واحد على الأقل');snapshot();$('tableHead tr').deleteCell(idx);[...$('tableBody').rows].forEach(r=>{if(r.cells[idx])r.deleteCell(idx)});selected=null;toast('تم حذف العمود')}
+function renumber(){[...$('tableBody').rows].forEach((r,i)=>{if(r.cells[0]&&/^\d+$/.test(r.cells[0].textContent.trim()))r.cells[0].textContent=i+1})}
+function fontSize(d){if(!requireCell())return;snapshot();const n=parseFloat(getComputedStyle(selected).fontSize)||13;selected.style.fontSize=Math.max(8,Math.min(40,n+d*2))+'px'}
+function cellColor(c){if(!requireCell())return;snapshot();selected.style.backgroundColor=c;selected.style.color=['#1e293b','#0369a1'].includes(c)?'#fff':'#1e293b';closePanels();toast('تم تغيير لون الخلية')}
+function applyFont(f){if(!requireCell())return;snapshot();selected.style.fontFamily=`'${f}',sans-serif`;toast('تم تغيير الخط')}
+function alignCell(){if(!requireCell())return;snapshot();const a=['right','center','left'];selected.style.textAlign=a[(a.indexOf(selected.style.textAlign)+1)%3];toast('تم تغيير المحاذاة')}
+function borderCell(){if(!requireCell())return;snapshot();selected.style.border=selected.dataset.border==='1'?'1px solid #cbd5e1':'2px dashed #0284c7';selected.dataset.border=selected.dataset.border==='1'?'0':'1';toast('تم تغيير الحدود')}
+function mergeCell(){if(!requireCell())return;const row=selected.parentElement,idx=selected.cellIndex,next=row.cells[idx+1];if(!next)return toast('لا توجد خلية تالية للدمج');snapshot();if(selected.colSpan>1){selected.colSpan=1;selected.textContent=selected.dataset.original||selected.textContent;delete selected.dataset.original;next.classList.remove('hidden');toast('تم فك الدمج')}else{selected.dataset.original=selected.textContent;selected.textContent+=(next.textContent?' '+next.textContent:'');selected.colSpan=2;next.classList.add('hidden');toast('تم دمج الخليتين')}}
+function copyCell(){if(!requireCell())return;clipboard={html:selected.innerHTML,style:selected.getAttribute('style')||'',text:selected.textContent};toast('تم نسخ الخلية، حدد خلية أخرى ثم اضغط لصق')}
+function pasteCell(){if(!requireCell()||!clipboard)return toast('انسخ خلية أولاً');snapshot();selected.innerHTML=clipboard.html;selected.setAttribute('style',clipboard.style);toast('تم لصق الخلية')}
+function moveRow(dir){if(!requireCell()||selected.tagName==='TH')return toast('حدد خلية داخل صف');const row=selected.parentElement,other=dir<0?row.previousElementSibling:row.nextElementSibling;if(!other)return toast('لا يوجد صف في هذا الاتجاه');snapshot();if(dir<0)row.parentNode.insertBefore(row,other);else row.parentNode.insertBefore(other,row);toast('تم نقل الصف')}
+function undo(){if(undoStack.length<2)return toast('لا توجد خطوة للتراجع');redoStack.push($('mainTable').innerHTML);undoStack.pop();$('mainTable').innerHTML=undoStack[undoStack.length-1];selected=null;toast('تم التراجع')}
+function redo(){if(!redoStack.length)return toast('لا توجد خطوة للإعادة');undoStack.push($('mainTable').innerHTML);$('mainTable').innerHTML=redoStack.pop();selected=null;toast('تمت إعادة الخطوة')}
+function setTheme(c){headerColor=c;snapshot();$('mainTable').querySelectorAll('th').forEach(th=>{th.style.backgroundColor=c;th.style.color='#fff'});closePanels();toast('تم تغيير نسق الجدول')}
+function clearTable(){confirmAction=()=>{snapshot();$('tableBody').querySelectorAll('td').forEach((td,i)=>{td.textContent='';td.removeAttribute('style')});toast('تم مسح محتويات الجدول')};$('confirmTitle').textContent='مسح الجدول';$('confirmText').textContent='سيتم مسح محتويات جميع الخلايا. هل تريد المتابعة؟';$('confirmModal').classList.add('open');$('confirmYes').onclick=()=>{closeConfirm();confirmAction?.();confirmAction=null}}
+function togglePanel(id){['colorPanel','fontPanel','themePanel'].forEach(x=>$(x).classList.toggle('open',x===id&&!$(x).classList.contains('open')))}
+function closePanels(){['colorPanel','fontPanel','themePanel'].forEach(x=>$(x).classList.remove('open'))}
+function openExport(){$('exportModal').classList.add('open')}function closeExport(){$('exportModal').classList.remove('open')}
+function exportName(ext){return(($('docTitle').value.trim()||'TopEdit').replace(/[\\/:*?"<>|]/g,'_'))+'.'+ext}
+function exportExcel(){try{const wb=XLSX.utils.table_to_book($('mainTable'),{sheet:'الجدول'});XLSX.writeFile(wb,exportName('xlsx'));closeExport();toast('تم إنشاء ملف Excel')}catch(e){toast('تعذر التصدير؛ تحقق من الاتصال')}}
+async function exportPNG(){try{closeExport();const canvas=await html2canvas($('paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true});const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=exportName('png');a.click();toast('تم حفظ صورة الجدول')}catch(e){toast('تعذر إنشاء الصورة')}}
+async function exportPDF(){try{closeExport();const canvas=await html2canvas($('paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true});const img=canvas.toDataURL('image/png');const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:canvas.width>canvas.height?'landscape':'portrait',unit:'mm',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),margin=8,w=pw-margin*2,h=canvas.height*w/canvas.width;let y=margin,remaining=h;while(remaining>0){pdf.addImage(img,'PNG',margin,y,w,h);remaining-=ph-margin*2;if(remaining>0){pdf.addPage();y=margin-(h-remaining)}}pdf.save(exportName('pdf'));toast('تم إنشاء ملف PDF')}catch(e){toast('تعذر إنشاء PDF؛ تحقق من الاتصال بالمكتبات')}}
+(function init(){renderTemplates();setAuthMode('login');$('topbar').classList.add('hidden');$('bottomNav').classList.add('hidden');const key=localStorage.getItem('te_session'),users=getUsers();if(key&&users[key]){currentUser={key,...users[key]};startApp()}else{$('authPage').classList.add('active')}})();
+</script>
+</body>
+</html>
