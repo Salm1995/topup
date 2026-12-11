@@ -9,35 +9,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: تحميل ملفات المستودع
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: إعداد بيئة Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: إعداد بيئة Java
+      - name: Setup Java
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: تثبيت الإضافات وبناء مجلد الأندرويد
+      - name: Install dependencies and generate icons
         run: |
-          mkdir -p www
+          mkdir -p www assets
           if [ -f index.html ]; then cp index.html www/index.html; else echo "<h1>Top Edit Studio</h1>" > www/index.html; fi
+          if [ -f icon.png ]; then cp icon.png assets/icon.png; fi
           npm install
           npx cap add android
+          if [ -f assets/icon.png ]; then npx capacitor-assets generate --android; fi
           npx cap sync android
 
-      - name: استخراج ملف APK
+      - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: رفع ملف APK للتحميل
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Top-Edit-Studio-APK
