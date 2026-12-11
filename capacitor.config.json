@@ -1,0 +1,9 @@
+{
+  "appId": "com.samatech.topedit",
+  "appName": "Top Edit Studio",
+  "webDir": "www",
+  "server": {
+    "url": "https://salm1995.github.io/topup/",
+    "cleartext": true
+  }
+}
